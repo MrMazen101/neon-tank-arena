@@ -1,0 +1,29 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Build Neon Tank Arena",
+			"type": "process",
+			"command": "C:\\msys64\\ucrt64\\bin\\g++.exe",
+			"options": {
+				"cwd": "${workspaceFolder}",
+				"env": { "PATH": "C:\\msys64\\ucrt64\\bin;${env:Path}" }
+			},
+			"args": [
+				"-std=c++17", "-Wall", "-Wextra", "-mwindows",
+				"-DFREEGLUT_STATIC", "-static",
+				"main.cpp", "-o", "neon_tank_arena.exe",
+				"-lfreeglut", "-lopengl32", "-lglu32", "-lwinmm", "-lgdi32"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Build and Run Neon Tank Arena",
+			"dependsOn": "Build Neon Tank Arena",
+			"type": "process",
+			"command": "${workspaceFolder}\\neon_tank_arena.exe",
+			"problemMatcher": [],
+			"group": { "kind": "build", "isDefault": true }
+		}
+	]
+}
